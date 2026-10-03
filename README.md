@@ -25,6 +25,36 @@ https://sharvani1357-transitpulse-app-nhzn9b.streamlit.app/
 - isolation_forest_model.pkl: Trained model artifact
 - network_anomaly.ipynb: Exploration notebook
 
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A["<b>TransitPulse</b><br/>Network Traffic Anomaly Detection Dashboard"]
+
+    B["▤<br/><b>Data Input Layer</b><br/>CSV dataset / User-uploaded network traffic data<br/>Packet size, packet count, timing, ports, protocol information"]
+
+    C["⚙<br/><b>Data Preprocessing Layer</b><br/>Pandas + NumPy + StandardScaler<br/>Convert Boolean values, handle missing values, remove label, scale features"]
+
+    D["<b>Machine Learning Layer</b><br/><b>Isolation Forest</b><br/>Scikit-learn<br/>Random isolation trees → Path-length information → Anomaly score → Prediction"]
+
+    E["<b>Application and Visualization Layer</b><br/><b>Streamlit Dashboard</b><br/>Matplotlib | Plotly<br/>Metrics, data preview, 2D/3D charts, anomaly details, downloads"]
+
+    F["<b>End User: Network Analyst / SOC Analyst</b><br/>Review flagged records and investigate potential issues"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+
+    style A fill:#f8f9fa,stroke:#d1d5db,color:#111827,stroke-width:1px
+    style B fill:#ffffff,stroke:#d1d5db,color:#111827,stroke-width:1px
+    style C fill:#ffffff,stroke:#d1d5db,color:#111827,stroke-width:1px
+    style D fill:#ffffff,stroke:#d1d5db,color:#111827,stroke-width:1px
+    style E fill:#ffffff,stroke:#d1d5db,color:#111827,stroke-width:1px
+    style F fill:#ffffff,stroke:#16a34a,color:#111827,stroke-width:1.5px
+```
+
 ## Requirements
 
 Install dependencies:
